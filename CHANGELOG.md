@@ -2,6 +2,11 @@
 
 What changed in GTOpen, newest first, in plain words. The version you are running shows at the right end of the app's top bar.
 
+## 1.121.2 - 2026-12-29
+
+- Safer against harmful websites: a site can no longer pass itself off as GTOpen in your browser to read or change your saves and hands. GTOpen now answers only to this computer's own address, any IP address and Microsoft dev tunnels. If you reach it by another name (another kind of tunnel, or your PC's name), put that name in the environment variable GTOPEN_ALLOWED_HOSTS.
+- start.sh builds with exactly the library versions GTOpen was released with.
+
 ## 1.121.1 - 2026-12-29
 
 - GTOpen is a much smaller download: the Windows and Mac installers should shrink to about half from the next weekly release, and a fresh copy from GitHub needs about half as much. The learned flop values of the Preflop Lab no longer carry the parts that never did anything. Every number they give is the same as before.

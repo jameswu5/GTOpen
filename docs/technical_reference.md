@@ -11,6 +11,7 @@ Optional environment:
 |---|---|---|
 | `PORT` | 3737 | HTTP port |
 | `GTOPEN_HOST` | `127.0.0.1` | HTTP bind address: an IPv4/IPv6 literal, not a hostname. A non-loopback value exposes the unauthenticated API (solves, locks, saves, the served `docs/`/`research/` files) to the network. The Windows launcher probes and opens the selected address. Wildcards use a loopback URL in the same family: `0.0.0.0` opens `127.0.0.1`, and `::` opens `[::1]`. `::1` remains IPv6-local-only; `0.0.0.0` and `::` expose the listener to the network |
+| `GTOPEN_ALLOWED_HOSTS` | none | Extra host names the server answers to, with commas between and without ports, for another tunnel or a PC name. IP addresses, `localhost` and `*.devtunnels.ms` always work; any other `Host` gets a 403 (protection against DNS rebinding) |
 | `SOLVER_THREADS` | physical cores | rayon worker threads (SMT hurts this workload; 12–16 is the sweet spot on a 5950X) |
 | `SOLVER_COMPRESS` | `1` (interactive), auto (reports / My Hands) | `0` = full-precision f32 arenas; `1` = 16-bit compressed; unset keeps reports, size comparisons and My Hands in full precision when the flop is solved on the GPU and RAM allows, 16-bit compressed otherwise (on the CPU f32 is slightly slower) |
 | `SOLVER_GPU` | 1 (if built with `gpu` or `rocm`) | `0` forces the CPU engine even when there is a card |

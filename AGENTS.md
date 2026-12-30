@@ -53,31 +53,6 @@ How the engine works is in `docs/technical_reference.md`, the data pool in
 - A new note goes on the page of its part, not here. Add a line here only when
   every change needs it, and correct a note in place when it stops being true.
 
-## Current workspace (user cleanup, 2026-10-30)
-
-- Keep one working checkout at `X:\Dev\GTOpen` and one local research data folder
-  at `X:\Dev\GTOpen-research`. The running app uses the main checkout.
-- Useful source, benchmark tools, the dashboard and bounded reports belong in Git.
-  Raw dumps, saved research fixtures, build outputs and preserved checkout files
-  stay in the research data folder. Do not upload raw dumps or commit runtime caches.
-- `research/` and `web/research/` hold reports, scripts, figures and the files they
-  link to. The raw records that used to be there (86,660 files, 4.2 GB) left on
-  2026-12-26 because every new user downloaded them and their long names stopped
-  `git clone` on Windows (issue 325). `research/README.md` says how to get them
-  back. Keep new paths under 150 characters.
-- The previous `GTOpen-fix` and `GTOpen-gpu-research-20261016` checkouts were
-  preserved on GitHub before retirement. The unfinished adaptive-HERO changes
-  are archived at `archive/unfinished-hero-fix-20261030`; they are not an accepted
-  application fix. The active local and GitHub branch is `master`.
-- Read `research/postflop-gpu-20261016/workspace-layout.json` before continuing
-  GPU research. Historical inputs, hashes and absolute paths remain immutable.
-  Do not rewrite frozen custody records to make an old run appear current.
-- New bulk output goes to X:. Keep the old S: archive read-only and do not
-  access the retired T: drive. These current rules supersede the historical
-  storage and old desktop-path notes in `docs/agents/machines-and-storage.md`.
-  Research is stopped after E127; workspace cleanup does not resume experiments
-  or change the accepted E080 solver.
-
 ## Build / run / test
 
 ```bash
@@ -106,11 +81,6 @@ cargo test --release --features gpu -p solver --lib multiway -- --ignored --test
 
 - Only ONE preflop session lives at a time; building a new spot replaces it.
   Free a large session by building a tiny spot first, or restart the server.
-- Desktop maintenance authorization (user, 2026-09-08): perform routine local
-  rebuilds, server starts/restarts and session restoration without asking again.
-  Preserve current work: wait for active solves, save both sessions, verify the
-  target process and check restored results. This does not authorize bypassing
-  tool/system restrictions; report a continuing block if no permitted route exists.
 
 ## Versions and the change log
 

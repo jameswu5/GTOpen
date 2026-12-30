@@ -38,6 +38,6 @@ else
   FEATURES=""
   echo "no graphics card to solve on (NVIDIA CUDA or AMD ROCm) — building CPU-only"
 fi
-cargo build --release -p server $FEATURES
+cargo build --release --locked -p server $FEATURES
 
 exec ./target/release/gto-server "$@"

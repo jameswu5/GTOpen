@@ -28,7 +28,7 @@ try {
   mkdirSync(join(home, 'target/release'), { recursive: true });
   program('target/release/gto-server', 'echo "server: $1"');
 
-  const plain = /CPU-only\ncargo build --release -p server\nserver: an argument\n$/;
+  const plain = /CPU-only\ncargo build --release --locked -p server\nserver: an argument\n$/;
   if (!existsSync('/usr/lib/wsl/lib/libcuda.so.1')) { // Windows lends its card to every WSL
     assert.match(start('Darwin', 'x86_64'), plain);
     assert.match(start('Linux', 'x86_64'), plain);
@@ -36,9 +36,9 @@ try {
   }
 
   // an Apple silicon Mac has a GPU of its own, an Intel one does not count
-  assert.equal(start('Darwin', 'arm64'), 'cargo build --release -p server --features metal\nserver: an argument\n');
+  assert.equal(start('Darwin', 'arm64'), 'cargo build --release --locked -p server --features metal\nserver: an argument\n');
 
-  const card = 'cargo build --release -p server --features gpu\nserver: an argument\n';
+  const card = 'cargo build --release --locked -p server --features gpu\nserver: an argument\n';
   const listed = 'echo "GPU 0: NVIDIA GeForce RTX 3090 (UUID: GPU-1)"', none = 'echo "No devices were found"; exit 6';
   assert.equal(start('Linux', 'x86_64', { 'nvidia-smi': listed }), card);
   assert.equal(start('Linux', 'x86_64', { 'nvidia-smi': none }), card);
